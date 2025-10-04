@@ -128,3 +128,9 @@ ignore = [
 
 [tool.ruff.lint.isort]
 required-imports = ["from __future__ import annotations"]
+
+[tool.ty.src]
+exclude = ["media"]
+
+[tool.ty.environment]
+python = "./.venv"
