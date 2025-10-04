@@ -11,7 +11,10 @@ maintainers = [
 ]
 readme = "README.md"
 requires-python = ">=3.13"
-keywords = []
+keywords = [
+  "manim",
+  "algorithms"
+]
 classifiers = [
   # How mature is this project? Common values are
   #   3 - Alpha
@@ -51,6 +54,13 @@ dev = [
     "ruff>=0.13.0",
     "ty>=0.0.1a20",
 ]
+
+
+[project.urls]
+Homepage = "https://github.com/25prabhu10/animations"
+Documentation = "https://github.com/25prabhu10/animations/blob/main/README.md"
+Repository = "https://github.com/25prabhu10/animations.git"
+Issues = "https://github.com/25prabhu10/animations/issues"
 
 [tool.ruff]
 target-version = "py313"
@@ -125,6 +135,9 @@ ignore = [
     "FBT001", # Boolean trap - positional boolean argument
     "FBT002", # Boolean trap - boolean default argument
 ]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
 
 [tool.ruff.lint.isort]
 required-imports = ["from __future__ import annotations"]
