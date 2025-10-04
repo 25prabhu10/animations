@@ -4,7 +4,8 @@ import manim as m
 
 
 class SelectionSortScene(m.Scene):
-    def create_pointer(self, position: m.Mobject, label_text: str) -> m.VGroup:  # noqa: PLR6301
+    @staticmethod
+    def create_pointer(position: m.Mobject, label_text: str) -> m.VGroup:
         """Creates a pointer with a label below the given position."""
         pointer = m.Triangle(fill_opacity=1, color=m.RED).scale(0.2)
         pointer.next_to(position, m.DOWN, buff=0.2)
@@ -12,26 +13,27 @@ class SelectionSortScene(m.Scene):
         return m.VGroup(pointer, label)
 
     def construct(self) -> None:
-        unsorted_array: list[int] = [5, 2, 9, 1, 5]
+        """Animates the Selection Sort algorithm."""
+        unsorted_array: list[int] = [5, 2, 9, 5, 1]
         array_len = len(unsorted_array)
 
         boxes = m.VGroup()
 
         for index, element in enumerate(unsorted_array):
-            num = m.MathTex(element, color=m.WHITE).scale(1)
+            num = m.Integer(element, color=m.WHITE).scale(1)
             box = m.SurroundingRectangle(
                 num,
                 corner_radius=0.15,
                 color=m.WHITE,
                 buff=m.MED_LARGE_BUFF,
             )
-            idx = (
-                m.MathTex(index, font_size=40, color=m.BLUE)
-                .next_to(box, m.DOWN, buff=0.2)
-                .scale(0.8)
+            og_idx = (
+                m.Integer(index, color=m.YELLOW).next_to(box, m.UR, buff=0).scale(0.5)
             )
-            boxes.add(m.VGroup(num, box, idx))
-            print(box.get_bottom())
+            idx = (
+                m.Integer(index, color=m.BLUE).next_to(box, m.DOWN, buff=0.2).scale(0.8)
+            )
+            boxes.add(m.VGroup(num, box, og_idx, idx))
 
         title = m.Text("Selection Sort").next_to(boxes, m.UP, buff=1)
 
@@ -41,12 +43,12 @@ class SelectionSortScene(m.Scene):
         for i in range(array_len - 1):
             min_index = i
 
-            i_pointer = self.create_pointer(boxes[i], "i")
+            i_pointer = SelectionSortScene.create_pointer(boxes[i], "i")
             self.play(m.Create(i_pointer))
             self.wait(0.5)
 
             for j in range(i + 1, array_len):
-                j_pointer = self.create_pointer(boxes[j], "j")
+                j_pointer = SelectionSortScene.create_pointer(boxes[j], "j")
                 self.play(m.Create(j_pointer))
                 self.wait(0.5)
 
@@ -64,6 +66,7 @@ class SelectionSortScene(m.Scene):
                 self.play(
                     m.Swap(boxes[i][0], boxes[min_index][0]),
                     m.Swap(boxes[i][1], boxes[min_index][1]),
+                    m.Swap(boxes[i][2], boxes[min_index][2]),
                 )
                 unsorted_array[i], unsorted_array[min_index] = (
                     unsorted_array[min_index],
@@ -71,6 +74,7 @@ class SelectionSortScene(m.Scene):
                 )
                 boxes[i][0], boxes[min_index][0] = boxes[min_index][0], boxes[i][0]
                 boxes[i][1], boxes[min_index][1] = boxes[min_index][1], boxes[i][1]
+                boxes[i][2], boxes[min_index][2] = boxes[min_index][2], boxes[i][2]
 
             self.play(boxes[i][1].animate.set_fill(m.GREEN, opacity=0.4))
             self.play(m.FadeOut(i_pointer))
